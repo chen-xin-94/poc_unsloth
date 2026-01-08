@@ -114,7 +114,7 @@ class ExperimentConfig:
 class OutputConfig:
     """Output configuration."""
 
-    output_dir: str = "outputs"
+    output_dir: str = "checkpoints"
     report_to: str | list[str] = field(default_factory=lambda: ["wandb"])
 
     def __post_init__(self):

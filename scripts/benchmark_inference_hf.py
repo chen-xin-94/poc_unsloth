@@ -6,7 +6,7 @@ validation samples with correct vision message format.
 Uses standard HuggingFace API (AutoModelForImageTextToText, AutoProcessor).
 
 Usage:
-    python scripts/benchmark_inference_hf.py --checkpoints outputs/hf_lora/final --num_samples 100
+    python scripts/benchmark_inference_hf.py --checkpoints checkpointshf_lora/final --num_samples 100
 """
 
 import argparse

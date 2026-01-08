@@ -9,7 +9,7 @@ Note: This script is kept separate from the HF version because Unsloth
 aggressively patches torch/transformers on import. See docs/UNSLOTH_CAVEATS.md.
 
 Usage:
-    python scripts/benchmark_inference_unsloth.py --checkpoints outputs/unsloth_lora/final --num_samples 100
+    python scripts/benchmark_inference_unsloth.py --checkpoints checkpointsunsloth_lora/final --num_samples 100
 """
 
 # ruff: noqa: I001

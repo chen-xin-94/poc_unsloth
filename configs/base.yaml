@@ -43,7 +43,7 @@ data:
   max_train_samples: null  # Set to null for full dataset
 
 output:
-  output_dir: "outputs"
+  output_dir: "checkpoints"
   report_to: "wandb"
 
 wandb:
