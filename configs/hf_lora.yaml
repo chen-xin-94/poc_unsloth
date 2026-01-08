@@ -1,0 +1,7 @@
+# HuggingFace + LoRA configuration
+_base_: base.yaml
+
+experiment:
+  name: "hf_lora"
+  use_unsloth: false
+  use_lora: true

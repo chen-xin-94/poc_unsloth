@@ -1,0 +1,7 @@
+# HuggingFace full fine-tuning configuration
+_base_: base.yaml
+
+experiment:
+  name: "hf_full"
+  use_unsloth: false
+  use_lora: false

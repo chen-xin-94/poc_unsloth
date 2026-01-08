@@ -1,0 +1,10 @@
+# Unsloth full fine-tuning configuration
+_base_: base.yaml
+
+model:
+  name: "unsloth/Qwen3-VL-2B-Instruct"
+
+experiment:
+  name: "unsloth_full"
+  use_unsloth: true
+  use_lora: false

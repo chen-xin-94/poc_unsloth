@@ -1,0 +1,10 @@
+# HuggingFace + LoRA configuration
+_base_: base.yaml
+
+model:
+  name: "Qwen/Qwen3-VL-8B-Instruct"
+
+experiment:
+  name: "hf_lora_8b"
+  use_unsloth: false
+  use_lora: true

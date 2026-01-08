@@ -1,0 +1,10 @@
+# Unsloth + LoRA configuration
+_base_: base.yaml
+
+model:
+  name: "unsloth/Qwen3-VL-8B-Instruct"
+
+experiment:
+  name: "unsloth_lora_8b"
+  use_unsloth: true
+  use_lora: true

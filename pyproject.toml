@@ -1,0 +1,146 @@
+[project]
+name = "poc-unsloth"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = "==3.11.12"
+dependencies = [
+    "accelerate>=1.12.0",
+    "datasets>=4.3.0",
+    "flash-attn>=2.8.3",
+    "pandas>=2.3.3",
+    "peft>=0.18.0",
+    "tensorboard>=2.20.0",
+    "torch>=2.9.1",
+    "transformers>=4.57.3",
+    "trl>=0.24.0",
+    "unsloth>=2026.1.2",
+    "wandb>=0.23.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11.0",
+    "taskipy>=1.14.0",
+    "pytest>=8.3.0",
+    "coverage>=7.11.0",
+    "pre-commit>=4.3.0",
+    "pytest-cov>=7.0.0",
+    "ipykernel>=7.1.0",
+    "ipywidgets>=8.1.8",
+    "python-dotenv>=1.0.0",
+    "matplotlib>=3.10.0",
+]
+
+# https://github.com/astral-sh/uv/issues/6437#issuecomment-3167274955
+[tool.uv.extra-build-dependencies]
+flash-attn = [{ requirement = "torch", match-runtime = true }]
+
+# https://github.com/Dao-AILab/flash-attention/issues/933
+[tool.uv.extra-build-variables]
+flash-attn = { FLASH_ATTENTION_SKIP_CUDA_BUILD = "FALSE" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/poc_unsloth", "scripts"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["docker", "third_party", "third_party/*"]
+exclude = [".venv", ".tox", "build", "dist", "docker"]
+
+[tool.ruff.lint]
+# https://docs.astral.sh/ruff/rules/
+select = [
+    "B",
+    "C4",
+    "DTZ",
+    "E4",
+    "E7",
+    "E9",
+    "F",
+    "FBT",
+    "FURB",
+    "I",
+    "ICN",
+    "ISC",
+    "LOG",
+    "N",
+    "PD",
+    "PERF",
+    "PIE",
+    "PLC",
+    "PLE",
+    "PLR1",
+    "PLR5",
+    "PLW",
+    "PT",
+    "PTH",
+    "Q",
+    "RET",
+    "RUF",
+    "SIM",
+    "SLF",
+    "T10",
+    "T20",
+    "UP",
+    "W",
+]
+ignore = [
+    "F722",   # Conflicts with array typing.
+    "T201",   # We use print statements.
+    "PD008",  # Lots of false positives.
+    "ISC001", # Disabling to support ruff format.
+    "FBT",    # Disabling to support ruff format.
+    "LOG",
+    "E402",
+    "N812",   # Allow import torch.nn.functional as F
+    "RET504",  # Allow variable assignment before return for clarity.
+]
+unfixable = [
+    "B905", # Fix defaults to strict=False, which is not what we want.
+]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+force-sort-within-sections = true
+single-line-exclusions = ["collections.abc", "typing", "typing_extensions"]
+known-third-party = ["wandb"]
+
+[tool.pytest.ini_options]
+markers = [
+    "manual: should be run manually.",
+    "integration: mark a test as an integration test.",
+]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/poc_unsloth", "scripts"]
+
+[tool.coverage.report]
+skip_empty = true
+ignore_errors = true
+omit = ["*__init__.py", "**/configs/**", "*/_remote_module_non_scriptable.py"]
+
+[tool.taskipy.tasks]
+# Code style
+fmt = "ruff format scripts src tests"
+lint = "ruff check --fix scripts src tests"
+
+# Testing & coverage
+pytest = "coverage run -m pytest -v"
+coverage_report = "coverage report -m"
+coverage_html = "coverage html -d ./build/coverage_python"
+coverage_xml = "coverage xml"
+
+test = "task pytest && task coverage_report && task coverage_html && task coverage_xml"
+
+# Simple workspace clean
+clean = "rm -rf build dist htmlcov .pytest_cache .ruff_cache .coverage"
+
+# Convenience
+all = "task fmt && task lint && task test && task clean"
