@@ -22,14 +22,25 @@ Proof-of-concept demonstrating that [Unsloth](https://github.com/unslothai/unslo
 
 ### Inference Benchmark
 
-> 100 MMMU samples, Qwen3-VL-2B full fine-tuned checkpoint.
+> Qwen3-VL-2B full fine-tuned checkpoint (`checkpoints/unsloth_full/final`).
 
-| Backend | Tokens/sec | Total Time | Peak VRAM |
-|---------|------------|------------|-----------|
-| HuggingFace | 5.9 | 57m 32s | ~5.3GB |
-| Unsloth | 27.4 | 11m 06s | ~5.3GB |
+#### MMMU (10 samples)
 
-**~5x inference speedup** with Unsloth's `FastVisionModel.for_inference()`.
+| Backend | Tokens/sec | Total Time | Input Tokens | Output Tokens | Peak VRAM |
+|---------|------------|------------|--------------|---------------|-----------|
+| HuggingFace | 6.2 | 297s | 4,018 | 1,837 | ~4.2GB |
+| Unsloth | **24.9** | 63s | 4,018 | 1,579 | ~4.3GB |
+
+**~4x inference speedup** with Unsloth's `FastVisionModel.for_inference()`.
+
+#### LaTeX OCR (10 samples)
+
+| Backend | Tokens/sec | Total Time | Input Tokens | Output Tokens |
+|---------|------------|------------|--------------|---------------|
+| HuggingFace | 8.6 | 68s | 928 | 588 |
+| Unsloth | **16.8** | 35s | 928 | 596 |
+
+**~2x inference speedup** for OCR task.
 
 ## Setup
 
@@ -45,30 +56,51 @@ echo "WANDB_API_KEY=your_key_here" > .env
 
 ## Quick Start
 
-### 1. Run Training
+### 1. Training
+
+#### with Unsloth
 
 ```bash
-# with lora
-python scripts/train_unsloth.py --config configs/unsloth_lora.yaml
-python scripts/train_hf.py --config configs/hf_lora.yaml
-
 # full fine-tuning
 python scripts/train_unsloth.py --config configs/unsloth_full.yaml
-python scripts/train_hf.py --config configs/hf_full.yaml
-
-# with 8b model and lora
+# lora
+python scripts/train_unsloth.py --config configs/unsloth_lora.yaml
+# lora with 8b model
 python scripts/train_unsloth.py --config configs/unsloth_lora_8b.yaml
+```
+
+#### with HuggingFace
+```bash
+# clean cache before running training
+rm -rf unsloth_compiled_cache
+# full fine-tuning
+python scripts/train_hf.py --config configs/hf_full.yaml
+# lora
+python scripts/train_hf.py --config configs/hf_lora.yaml
+# lora with 8b model
 python scripts/train_hf.py --config configs/hf_lora_8b.yaml
 
 ```
 
 ### 2. Benchmark Inference
 
+#### with Unsloth
+
 ```bash
-# Load Unsloth-trained model with HF API (no Unsloth optimizations)
-python scripts/benchmark_inference_hf.py --checkpoints checkpoints/unsloth_full/final
-# Load Unsloth-trained model with Unsloth API (with optimizations)
-python scripts/benchmark_inference_unsloth.py --checkpoints checkpoints/unsloth_full/final
+# OCR samples
+python scripts/generate_ocr_samples_unsloth.py --model checkpoints/unsloth_full/final --num_samples 5
+# MMMU inference
+python scripts/inference_mmmu_unsloth.py --model checkpoints/unsloth_full/final --num_samples 10
+```
+
+#### with HuggingFace
+```bash
+# clean cache before running inference
+rm -rf unsloth_compiled_cache
+# OCR samples
+python scripts/generate_ocr_samples_hf.py --model checkpoints/unsloth_full/final --num_samples 5
+# MMMU inference
+python scripts/inference_mmmu_hf.py --model checkpoints/unsloth_full/final --num_samples 10
 ```
 
 ### 3. Generate Visualizations

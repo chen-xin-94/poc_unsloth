@@ -1,0 +1,104 @@
+{
+  "model": "checkpoints/unsloth_full/final",
+  "backend": "hf",
+  "num_samples": 10,
+  "instruction": "Write the LaTeX representation for this image.",
+  "samples": [
+    {
+      "id": 0,
+      "image_path": "results/ocr/images/sample_0.png",
+      "ground_truth_latex": "{ \\frac { N } { M } } \\in { \\bf Z } , { \\frac { M } { P } } \\in { \\bf Z } , { \\frac { P } { Q } } \\in { \\bf Z }",
+      "prediction": "\\frac { N } { M } \\in { \\bf Z } , \\frac { M } { P } \\in { \\bf Z } , \\frac { P } { Q } \\in { \\bf Z }",
+      "generation_time_sec": 20.93708825111389,
+      "input_tokens": 82,
+      "output_tokens": 48
+    },
+    {
+      "id": 1,
+      "image_path": "results/ocr/images/sample_1.png",
+      "ground_truth_latex": "D _ { \\mu } ^ { \\alpha \\beta } \\bar { A } _ { \\mu } ^ { \\alpha \\beta } = 0 ,",
+      "prediction": "D _ { \\mu } ^ { \\alpha \\beta } \\bar { A } _ { \\mu } ^ { \\alpha \\beta } = 0 ,",
+      "generation_time_sec": 3.0735301971435547,
+      "input_tokens": 96,
+      "output_tokens": 35
+    },
+    {
+      "id": 2,
+      "image_path": "results/ocr/images/sample_2.png",
+      "ground_truth_latex": "H ^ { \\prime } = \\beta N \\int d \\lambda \\biggl \\{ \\frac { 1 } { 2 \\beta ^ { 2 } N ^ { 2 } } \\partial _ { \\lambda } \\zeta ^ { \\dagger } \\partial _ { \\lambda } \\zeta + V ( \\lambda ) \\zeta ^ { \\dagger } \\zeta \\biggr \\} \\ .",
+      "prediction": "H ^ { \\prime } = \\beta N \\int d \\lambda \\Bigg \\{ { \\frac { 1 } { 2 \\beta ^ { 2 } N ^ { 2 } } } \\partial _ { \\lambda } \\zeta ^ { \\dag } \\partial _ { \\lambda } \\zeta + V ( \\lambda ) \\zeta ^ { \\dag } \\zeta \\Bigg \\} \\ .",
+      "generation_time_sec": 26.419573068618774,
+      "input_tokens": 102,
+      "output_tokens": 95
+    },
+    {
+      "id": 3,
+      "image_path": "results/ocr/images/sample_3.png",
+      "ground_truth_latex": "\\sigma ^ { \\mu } \\frac { \\lambda ^ { a } } { 2 } A _ { \\mu } ^ { a } .",
+      "prediction": "\\sigma ^ { \\mu } \\frac { \\lambda ^ { a } } { 2 } A _ { \\mu } ^ { a } .",
+      "generation_time_sec": 1.6817834377288818,
+      "input_tokens": 96,
+      "output_tokens": 33
+    },
+    {
+      "id": 4,
+      "image_path": "results/ocr/images/sample_4.png",
+      "ground_truth_latex": "\\eta ( n _ { 1 } n _ { 2 } n k ) = \\alpha ( - 1 ) ^ { n _ { 1 } + n _ { 2 } + n }",
+      "prediction": "\\eta ( n _ { 1 } n _ { 2 } n k ) = \\alpha ( - 1 ) ^ { n _ { 1 } + n _ { 2 } + n }",
+      "generation_time_sec": 2.8455989360809326,
+      "input_tokens": 90,
+      "output_tokens": 45
+    },
+    {
+      "id": 5,
+      "image_path": "results/ocr/images/sample_5.png",
+      "ground_truth_latex": "( 4 \\pi { \\bar { N } } \\dot { \\xi } ^ { 2 } ( s ) ) ^ { - 1 } F _ { \\mu } [ \\xi | s ] = - { \\cal D } ^ { \\nu } ( s ) L _ { \\mu \\nu } [ \\xi | s ] ,",
+      "prediction": "( 4 \\pi \\bar { N } \\dot { \\xi } ^ { 2 } ( s ) ) ^ { - 1 } F _ { \\mu } [ \\xi | s ] = - { \\cal D } ^ { \\nu } ( s ) L _ { \\mu \\nu } [ \\xi | s ] ,",
+      "generation_time_sec": 3.308579921722412,
+      "input_tokens": 106,
+      "output_tokens": 74
+    },
+    {
+      "id": 6,
+      "image_path": "results/ocr/images/sample_6.png",
+      "ground_truth_latex": "p _ { \\mu } T _ { \\mu \\nu } ^ { S \\rightarrow A V } = 2 m i T _ { \\nu } ^ { S \\rightarrow P V }",
+      "prediction": "p _ { \\mu } T _ { \\mu \\nu } ^ { S \\to A V } = 2 m i T _ { \\nu } ^ { S \\to P V }",
+      "generation_time_sec": 1.5854871273040771,
+      "input_tokens": 82,
+      "output_tokens": 42
+    },
+    {
+      "id": 7,
+      "image_path": "results/ocr/images/sample_7.png",
+      "ground_truth_latex": "F [ \\tau _ { - \\varepsilon } ( \\alpha ) ] =",
+      "prediction": "F [ \\tau _ { - \\varepsilon } ( \\alpha ) ] =",
+      "generation_time_sec": 1.4785683155059814,
+      "input_tokens": 96,
+      "output_tokens": 19
+    },
+    {
+      "id": 8,
+      "image_path": "results/ocr/images/sample_8.png",
+      "ground_truth_latex": "f _ { 9 } ^ { A } = V _ { 1 1 } \\sum _ { ( n ^ { 1 } , n ^ { 2 } ) \\ne ( 0 , 0 ) } \\left( n ^ { I } g _ { I J } n ^ { J } \\right) ^ { - 3 / 2 } \\ , \\quad V _ { 1 1 } = \\sqrt { \\det g _ { I J } }",
+      "prediction": "f _ { 9 } ^ { A } = V _ { 1 1 } \\sum _ { ( n ^ { 1 } , n ^ { 2 } ) \\neq ( 0 , 0 ) } ( n ^ { I } g _ { I J } n ^ { J } ) ^ { - 3 / 2 } \\ , \\quad V _ { 1 1 } = \\sqrt { \\det g _ { I J } }",
+      "generation_time_sec": 3.3987975120544434,
+      "input_tokens": 84,
+      "output_tokens": 102
+    },
+    {
+      "id": 9,
+      "image_path": "results/ocr/images/sample_9.png",
+      "ground_truth_latex": "u _ { \\mathrm { t o t } } = { \\frac { 1 } { a ^ { 4 } } } \\sum _ { i } \\left[ \\alpha _ { i } \\ln ( a / L _ { \\mathrm { P l } } ) + \\gamma _ { i } \\right] \\approx { \\frac { \\gamma _ { \\mathrm { e f f } } } { a ^ { 4 } } } ,",
+      "prediction": "u _ { \\mathrm { t o t } } = \\frac { 1 } { a ^ { 4 } } \\sum _ { i } \\left[ \\alpha _ { i } \\ln ( a / L _ { \\mathrm { P I } } ) + \\gamma _ { i } \\right] \\approx \\frac { \\gamma _ { \\mathrm { e f f } } } { a ^ { 4 } } ,",
+      "generation_time_sec": 3.4171411991119385,
+      "input_tokens": 94,
+      "output_tokens": 95
+    }
+  ],
+  "metrics": {
+    "total_input_tokens": 928,
+    "total_output_tokens": 588,
+    "total_time_seconds": 68.14614796638489,
+    "tokens_per_second": 8.628514120710806
+  }
+}

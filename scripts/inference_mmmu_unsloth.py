@@ -1,15 +1,13 @@
-"""Inference benchmark script using MMMU dataset (Unsloth backend).
+"""MMMU inference script with speed, accuracy, and generated texts (Unsloth backend).
 
-Benchmarks inference speed on trained VLM checkpoints using MMMU
-validation samples with correct vision message format.
-
-Uses Unsloth's FastVisionModel for optimized inference.
-
-Note: This script is kept separate from the HF version because Unsloth
-aggressively patches torch/transformers on import. See docs/UNSLOTH_CAVEATS.md.
+Runs inference on MMMU validation samples, measuring:
+- Speed (tokens/sec, latency)
+- Accuracy (comparing predictions to ground truth)
+- Generated texts (saved per sample)
 
 Usage:
-    python scripts/benchmark_inference_unsloth.py --checkpoints checkpointsunsloth_lora/final --num_samples 100
+    python scripts/inference_mmmu_unsloth.py --model checkpoints/unsloth_full/final --num_samples 10
+    python scripts/inference_mmmu_unsloth.py --model Qwen/Qwen3-VL-8B-Instruct --num_samples 10
 """
 
 # ruff: noqa: I001
@@ -19,6 +17,7 @@ from unsloth import FastVisionModel
 import argparse
 import json
 from pathlib import Path
+import re
 import time
 
 from datasets import load_dataset
@@ -28,19 +27,18 @@ from tqdm import tqdm
 
 def parse_args() -> argparse.Namespace:
     """Parse command line arguments."""
-    parser = argparse.ArgumentParser(description="Benchmark inference speed (Unsloth backend)")
+    parser = argparse.ArgumentParser(description="MMMU inference with metrics (Unsloth backend)")
     parser.add_argument(
-        "--checkpoints",
+        "--model",
         type=str,
-        nargs="+",
         required=True,
-        help="Paths to model checkpoints",
+        help="Model path (local checkpoint) or HuggingFace repo ID",
     )
     parser.add_argument(
         "--num_samples",
         type=int,
-        default=100,
-        help="Number of samples to benchmark",
+        default=10,
+        help="Number of samples to evaluate",
     )
     parser.add_argument(
         "--max_new_tokens",
@@ -51,10 +49,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output_dir",
         type=str,
-        default="results",
+        default="results/mmmu",
         help="Output directory for results",
     )
     return parser.parse_args()
+
+
+def get_model_name(model_path: str) -> str:
+    """Extract a clean model name for output files."""
+    # If it's a local path, use parent folder name
+    if Path(model_path).exists():
+        return Path(model_path).parent.name
+    # If it's a HF repo ID, use the model name part
+    return model_path.replace("/", "_")
 
 
 def load_mmmu_samples(num_samples: int) -> list[dict]:
@@ -122,8 +129,9 @@ def load_mmmu_samples(num_samples: int) -> list[dict]:
 
                 # Build question with options
                 question = example["question"]
-                if example.get("options"):
-                    options_text = "\n".join([f"{chr(65 + i)}. {opt}" for i, opt in enumerate(example["options"])])
+                options = example.get("options", [])
+                if options:
+                    options_text = "\n".join([f"{chr(65 + i)}. {opt}" for i, opt in enumerate(options)])
                     question = f"{question}\n\nOptions:\n{options_text}"
 
                 # Create properly formatted message (content as list of dicts)
@@ -139,9 +147,12 @@ def load_mmmu_samples(num_samples: int) -> list[dict]:
 
                 samples.append(
                     {
+                        "id": len(samples),
                         "messages": messages,
                         "image": image,
+                        "question": question,
                         "answer": example["answer"],
+                        "options": options,
                         "subject": subject,
                     }
                 )
@@ -152,22 +163,46 @@ def load_mmmu_samples(num_samples: int) -> list[dict]:
     return samples
 
 
-def benchmark_checkpoint(
-    checkpoint_path: str,
+def extract_answer(text: str) -> str:
+    """Extract the answer letter from generated text."""
+    # Look for patterns like "A", "The answer is A", "Answer: A", etc.
+    text = text.strip().upper()
+
+    # Direct letter match at start
+    if text and text[0] in "ABCDEFGH":
+        return text[0]
+
+    # Pattern matching
+    patterns = [
+        r"(?:THE\s+)?ANSWER\s*(?:IS|:)\s*([A-H])",
+        r"OPTION\s*([A-H])",
+        r"\(([A-H])\)",
+        r"^([A-H])[\.\)\s]",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            return match.group(1)
+
+    return text[:1] if text else ""
+
+
+def run_inference(
+    model_path: str,
     samples: list[dict],
     max_new_tokens: int,
 ) -> dict:
-    """Benchmark inference using Unsloth optimized API.
+    """Run inference and collect speed, accuracy, and generated texts.
 
     Returns:
-        Dictionary with timing and throughput metrics.
+        Dictionary with metrics and sample outputs.
     """
-    print(f"\nBenchmarking (Unsloth): {checkpoint_path}")
+    print(f"\nRunning inference (Unsloth): {model_path}")
 
     # Load model with Unsloth
     start_load = time.time()
     model, tokenizer = FastVisionModel.from_pretrained(
-        checkpoint_path,
+        model_path,
         load_in_4bit=False,
     )
     load_time = time.time() - start_load
@@ -178,6 +213,8 @@ def benchmark_checkpoint(
     total_input_tokens = 0
     total_output_tokens = 0
     total_time = 0
+    correct = 0
+    sample_outputs = []
 
     with torch.no_grad():
         for sample in tqdm(samples, desc="Running inference (Unsloth)"):
@@ -203,8 +240,12 @@ def benchmark_checkpoint(
             )
             gen_time = time.time() - start
 
-            # Calculate tokens
+            # Decode generated text
             input_len = inputs["input_ids"].shape[1]
+            generated_ids = outputs[0, input_len:]
+            generated_text = tokenizer.decode(generated_ids, skip_special_tokens=True)
+
+            # Calculate tokens
             output_len = outputs.shape[1]
             new_tokens = output_len - input_len
 
@@ -212,23 +253,55 @@ def benchmark_checkpoint(
             total_output_tokens += new_tokens
             total_time += gen_time
 
+            # Check accuracy
+            predicted_answer = extract_answer(generated_text)
+            ground_truth = sample["answer"].strip().upper()
+            is_correct = predicted_answer == ground_truth
+            if is_correct:
+                correct += 1
+
+            # Store sample output
+            sample_outputs.append(
+                {
+                    "id": sample["id"],
+                    "subject": sample["subject"],
+                    "question": sample["question"][:200] + "..."
+                    if len(sample["question"]) > 200
+                    else sample["question"],
+                    "ground_truth": ground_truth,
+                    "predicted": predicted_answer,
+                    "generated_text": generated_text,
+                    "is_correct": is_correct,
+                    "generation_time_sec": gen_time,
+                    "output_tokens": new_tokens,
+                }
+            )
+
     # Calculate metrics
     tokens_per_sec = total_output_tokens / total_time if total_time > 0 else 0
+    accuracy = correct / len(samples) if samples else 0
     peak_memory = torch.cuda.max_memory_allocated() / 1024 / 1024 if torch.cuda.is_available() else 0
 
     results = {
-        "checkpoint": checkpoint_path,
+        "model": model_path,
         "backend": "unsloth",
         "num_samples": len(samples),
-        "total_input_tokens": int(total_input_tokens),
-        "total_output_tokens": int(total_output_tokens),
-        "total_time_seconds": total_time,
-        "tokens_per_second": tokens_per_sec,
-        "avg_time_per_token_ms": (1000 / tokens_per_sec) if tokens_per_sec > 0 else 0,
-        "model_load_time_seconds": load_time,
-        "peak_memory_mb": peak_memory,
+        "metrics": {
+            "accuracy": accuracy,
+            "correct": correct,
+            "total": len(samples),
+            "tokens_per_second": tokens_per_sec,
+            "avg_time_per_token_ms": (1000 / tokens_per_sec) if tokens_per_sec > 0 else 0,
+            "total_time_seconds": total_time,
+            "total_input_tokens": int(total_input_tokens),
+            "total_output_tokens": int(total_output_tokens),
+            "model_load_time_seconds": load_time,
+            "peak_memory_mb": peak_memory,
+        },
+        "samples": sample_outputs,
     }
 
+    print(f"  Accuracy: {accuracy:.1%} ({correct}/{len(samples)})")
     print(f"  Tokens/sec: {tokens_per_sec:.2f}")
     print(f"  Peak memory: {peak_memory:.0f} MB")
 
@@ -240,7 +313,7 @@ def benchmark_checkpoint(
 
 
 def main() -> None:
-    """Main benchmark function."""
+    """Main inference function."""
     args = parse_args()
 
     # Load test samples
@@ -248,32 +321,34 @@ def main() -> None:
     samples = load_mmmu_samples(args.num_samples)
     print(f"Loaded {len(samples)} samples with images")
 
-    # Benchmark each checkpoint
-    all_results = []
-    for checkpoint in args.checkpoints:
-        if Path(checkpoint).exists():
-            results = benchmark_checkpoint(checkpoint, samples, args.max_new_tokens)
-            all_results.append(results)
-        else:
-            print(f"Checkpoint not found: {checkpoint}")
+    # Run inference
+    results = run_inference(args.model, samples, args.max_new_tokens)
 
     # Save results
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    results_file = output_dir / "inference_benchmark_unsloth.json"
+    model_name = get_model_name(args.model)
+    results_file = output_dir / f"mmmu_inference_unsloth_{model_name}.json"
     with results_file.open("w") as f:
-        json.dump(all_results, f, indent=2)
+        json.dump(results, f, indent=2)
 
     print(f"\nResults saved to {results_file}")
 
-    # Print comparison table
-    print("\n=== Inference Benchmark Results (Unsloth) ===")
-    print(f"{'Checkpoint':<40} {'Tokens/sec':>12} {'Memory (MB)':>12}")
-    print("-" * 66)
-    for r in all_results:
-        name = Path(r["checkpoint"]).parent.name
-        print(f"{name:<40} {r['tokens_per_second']:>12.2f} {r['peak_memory_mb']:>12.0f}")
+    # Print summary
+    print("\n=== MMMU Inference Results (Unsloth) ===")
+    m = results["metrics"]
+    print(f"Accuracy:    {m['accuracy']:.1%} ({m['correct']}/{m['total']})")
+    print(f"Tokens/sec:  {m['tokens_per_second']:.2f}")
+    print(f"Peak memory: {m['peak_memory_mb']:.0f} MB")
+
+    # Show sample outputs
+    print("\n--- Sample Outputs ---")
+    for s in results["samples"][:5]:
+        status = "✓" if s["is_correct"] else "✗"
+        print(f"\n[{s['id']}] {s['subject']} {status}")
+        print(f"  GT: {s['ground_truth']}, Pred: {s['predicted']}")
+        print(f"  Generated: {s['generated_text'][:100]}...")
 
 
 if __name__ == "__main__":

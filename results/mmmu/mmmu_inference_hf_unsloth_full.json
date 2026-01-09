@@ -1,0 +1,129 @@
+{
+  "model": "checkpoints/unsloth_full/final",
+  "backend": "hf",
+  "num_samples": 10,
+  "metrics": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "total": 10,
+    "tokens_per_second": 6.183171510816646,
+    "avg_time_per_token_ms": 161.72929996372113,
+    "total_time_seconds": 297.0967240333557,
+    "total_input_tokens": 4018,
+    "total_output_tokens": 1837,
+    "model_load_time_seconds": 2.0755488872528076,
+    "peak_memory_mb": 4223.6865234375
+  },
+  "samples": [
+    {
+      "id": 0,
+      "subject": "Accounting",
+      "question": "<image 1> Baxter Company has a relevant range of production between 15,000 and 30,000 units. The following cost data represents average variable costs per unit for 25,000 units of production. If 30,00...",
+      "ground_truth": "B",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c } { \\mathrm { A V e r a g e \\ C o s t \\ p e r \\ U n i t } } \\\\ { \\mathrm { D i r e e t \\ m a t r i n t e f i c i t i r i n g \\ O v e r h e a d } } \\\\ { \\mathrm { I I } \\times \\mathrm { d i r e e l s i c i t i n g \\ O v e r h e a d } } \\\\ { \\mathrm { E x p i c e l s i c i t i n g \\ O n i t } } \\\\ { \\mathrm { U e r a g e N ' I I I . } } \\\\ \\end{array}",
+      "is_correct": false,
+      "generation_time_sec": 66.09669303894043,
+      "output_tokens": 167
+    },
+    {
+      "id": 1,
+      "subject": "Accounting",
+      "question": "Assume accounts have normal balances, solve for the one missing account balance: Dividends. Equipment was recently purchased, so there is neither depreciation expense nor accumulated depreciation. <im...",
+      "ground_truth": "C",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c } { \\begin{array} { c } { \\scriptstyle \\left. \\begin{array} { c } { \\scriptstyle \\left. \\begin{array} { c } { \\scriptstyle \\left. \\right. \\begin{array} { c } { \\scriptstyle \\left. \\right. \\right. \\left. \\right. \\left. \\right. \\left. \\right. \\right. \\left. \\right. \\left. \\right. \\right. \\left. \\right. \\right. \\left. \\right. \\right. \\left. \\right. \\left. \\right. \\left. \\right. \\left. \\right. \\left. \\right. \\left. \\right. \\right. \\left. \\right. \\right. \\left. \\right. \\left. \\right. \\left. \\right. \\left. \\right. \\right. \\left. \\right. \\left. \\right. \\left. \\left. \\right. \\left. \\right. \\left. \\right. \\left. \\left. \\right. \\right. \\left. \\",
+      "is_correct": false,
+      "generation_time_sec": 38.61314296722412,
+      "output_tokens": 256
+    },
+    {
+      "id": 2,
+      "subject": "Accounting",
+      "question": "Maxwell Software, Inc., has the following mutually exclusive projects.Suppose the company uses the NPV rule to rank these two projects.<image 1> Which project should be chosen if the appropriate disco...",
+      "ground_truth": "B",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c c c c c c c c c c c c c c c c c c c c c c } { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { } & { }",
+      "is_correct": false,
+      "generation_time_sec": 41.04815196990967,
+      "output_tokens": 256
+    },
+    {
+      "id": 3,
+      "subject": "Accounting",
+      "question": "Each situation below relates to an independent company's Owners' Equity. <image 1> Calculate the missing values of company 2.\n\nOptions:\nA. [\nB. '\nC. $\nD. 1\nE. ,\nF. 6\nG. 2\nH. 0\nI. '\nJ. ,\nK.  \nL. '\nM. $...",
+      "ground_truth": "D",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c",
+      "is_correct": false,
+      "generation_time_sec": 46.66339564323425,
+      "output_tokens": 256
+    },
+    {
+      "id": 4,
+      "subject": "Accounting",
+      "question": "The following data show the units in beginning work in process inventory, the number of units started, the number of units transferred, and the percent completion of the ending work in process for con...",
+      "ground_truth": "B",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c",
+      "is_correct": false,
+      "generation_time_sec": 38.3288254737854,
+      "output_tokens": 256
+    },
+    {
+      "id": 5,
+      "subject": "Accounting",
+      "question": "Job cost sheets show the following information: <image 1> What are the balances in the work in process inventory, finished goods inventory, and cost of goods sold for January?\n\nOptions:\nA. [\nB. '\nC. 2...",
+      "ground_truth": "A",
+      "predicted": "\\",
+      "generated_text": "\\left| \\begin{array} { c c c } { \\mathrm { J o b } } & { } & { \\mathrm { F e b r u a r y } } \\\\ { \\mathrm { A A \\d } } & { } & { \\mathrm { F e b r u a r y } } \\\\ { \\mathrm { A A \\d } } & { } & { \\mathrm { F e b r u a r y } } \\\\ \\end{array} \\right| \\begin{array} { c c c } { } & { } & { \\mathrm { M a r c h } } \\\\ { } & { } & { } \\\\ { \\mathrm { T o t a l } } & { } & { \\mathrm { N o t a c h } } \\\\ \\end{array} .",
+      "is_correct": false,
+      "generation_time_sec": 48.911267042160034,
+      "output_tokens": 179
+    },
+    {
+      "id": 6,
+      "subject": "Accounting",
+      "question": "You are a consultant to a large manufacturing orporation that is considering a project with thefollowing net after-tax cash flows (in millions of dollars ): <image 1> The project's beta is 1.8. Assumi...",
+      "ground_truth": "B",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c c c } { } & { } & { } \\\\ { } & { } & { } \\\\ { } & { } & { } \\\\ { } & { } & { } \\\\ \\end{array}",
+      "is_correct": false,
+      "generation_time_sec": 2.8740789890289307,
+      "output_tokens": 52
+    },
+    {
+      "id": 7,
+      "subject": "Accounting",
+      "question": "Tim-Buck-II rents jet skis at a beach resort. There are three models available to rent: Junior, Adult, and Expert. The rental price and variable costs for these three models are as follows: <image 1> ...",
+      "ground_truth": "A",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c } { \\mathrm { S a l e s \\ p r i c e } \\qquad \\mathrm { V a r i a b l e \\ c o s t } } \\\\ { \\mathrm { P r o d u c t } \\qquad \\mathrm { S 7 5 } \\qquad \\mathrm { P 7 5 } \\qquad \\mathrm { 1 7 0 } \\qquad \\mathrm { 2 5 . 7 5 } } \\\\ \\end{array}",
+      "is_correct": false,
+      "generation_time_sec": 5.430297136306763,
+      "output_tokens": 119
+    },
+    {
+      "id": 8,
+      "subject": "Accounting",
+      "question": "Forest Company had the following transactions during the month of December. What is the December 31 cash balance? <image 1>\n\nOptions:\nA. [\nB. '\nC. $\nD. 6\nE. ,\nF. 0\nG. 0\nH. 0\nI. '\nJ. ,\nK.  \nL. '\nM. $\nN...",
+      "ground_truth": "C",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c } { \\hfil { 2 . 3 2 } \\hfil { 1 5 } , \\hfil { 1 7 } , 7 5 0 } \\\\ { \\hfil { 2 . 3 2 } \\hfil { 1 5 } , \\hfil { 1 7 } , 7 5 0 } \\\\ { \\hfil { 2 . 3 2 } \\hfil { 1 7 } , 7 5 0 } \\\\ { \\hfil { 1 7 } , \\hfil { 1 7 } , 7 5 0 } \\\\ \\end{array} .",
+      "is_correct": false,
+      "generation_time_sec": 4.106952667236328,
+      "output_tokens": 157
+    },
+    {
+      "id": 9,
+      "subject": "Accounting",
+      "question": "Use the following cash flow data for Rocket Transport to find Rocket's (1)net cash provided by or used in investing activities (2)Net increase or decrease in cash for the year. <image 1>\n\nOptions:\nA. ...",
+      "ground_truth": "A",
+      "predicted": "\\",
+      "generated_text": "\\begin{array} { c c c c c } { } & { } & { } & { } & { } \\\\ { } & { } & { } & { } & { } \\\\ { } & { } & { } & { } & { } \\\\ { } & { } & { } & { } & { } \\\\ { } & { } & { } & { } & { } \\\\ { } & { } & { } & { } & { } \\\\ { } & { } & { } & { } & { } \\\\ { } & { } & { } & { } & { } \\\\ \\end{array} .",
+      "is_correct": false,
+      "generation_time_sec": 5.023919105529785,
+      "output_tokens": 139
+    }
+  ]
+}
